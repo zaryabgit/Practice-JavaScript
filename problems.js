@@ -33,7 +33,7 @@ console.log(y); // 40;
 
 // Problem No:(3) Write a program to find the largest number in an array without using the built-in `Math.max()` method.
 
-// let numbers = [10, 45, 23, 89, 12];
+// let numbers = [10, 45, -23, 89, 12];
 // Expected Output = 89;
 let largest = numbers[0];
 for(let i = 1; i < numbers.length; i++){
@@ -49,7 +49,7 @@ console.log(largest); // 89;
 let fruits = ["Apple", "Banana", "Mango", "Orange"];
 // Expected Output:- reversed = 
 let reversed = [];
-for(let i = fruits.length -1; i >= 0; i--){
+for(let i = fruits.length - 1; i >= 0; i--) {
     reversed[reversed.length] = fruits[i];
 }
 
@@ -180,3 +180,98 @@ const arr = [10, 5, 20, 8, 15];
 console.log(findSecondLargest(arr));
 
 // Expected output: 15
+
+// // function, button text para change and css property;
+// function changeHtml() {
+//     document.getElementById('demo').innerHTML = "Paragrph changed";
+//     document.getElementById('demo').style.fontSize = "35px";
+//     document.getElementById('demo').style.color = "blue";
+//     document.getElementById('demo').style.fontFamily = "Times Roman";
+// }
+
+// Challenge: Prevent Form Submission
+// Question: Create a simple login form with an email and password field.
+
+// Requirements:
+// 1. If the email or password is empty, prevent the form from submitting.
+// 2. Show an alert saying "Please fill in all fields!".
+// 3. If both fields are filled, show an alert saying "Form submitted successfully!".
+// 4. The page should not reload in either case.
+
+function onSubmit(){
+    let username = document.getElementById('email')
+    let password = document.getElementById('password')
+    if((username.value || password.value) === "") {
+       return alert('Please fill in all fields');
+    }
+    else if ((username.value && password.value) !== "") {
+        return alert("Form submitted successfully");
+    };
+}
+
+// Challenge 2: Dynamic list with delete functionality
+
+// Requirements:
+// 1. User enters a task in an input field.
+// 2. Clicking Add creates a new <li> dynamically.
+// 3. Each task should have a Delete button.
+// 4. Clicking Delete removes only that particular task.
+// 5. Empty tasks should not be added.
+// 6. Pressing Enter should also add a task without reloading the page.
+
+const input = document.getElementById("itemInput");
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("itemList");
+
+function addItem(){
+    let text = input.value.trim();
+    // if(!text) return;
+
+    const li = document.createElement("li");
+    li.textContent = text;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = `Delete`;
+    deleteBtn.className = `delete-btn`;
+
+    deleteBtn.addEventListener('click', () =>{
+        li.remove();
+    });
+
+    li.appendChild(deleteBtn);
+    list.appendChild(li);
+
+    input.value = '';
+    input.focus();
+};
+
+addBtn.addEventListener('click', addItem);
+input.addEventListener('keypress', (e) =>{
+    if (e.key === 'Enter') addItem();
+});
+
+
+// Challenge 3: Select All checkbox
+
+// Task: Create a list of five checkboxes and one master checkbox.
+
+// Requirements:
+// 1. Clicking Select All should select all five checkboxes.
+// 2. Unchecking Select All should uncheck all five.
+// 3. If the user manually unchecks any one checkbox, Select All should become unchecked.
+// 4. If all five are manually selected, Select All should become checked.
+
+const selectAll = document.getElementById("selectAll");
+const items = document.querySelectorAll(".item");
+
+selectAll.addEventListener("change", () => {
+    items.forEach((item) => (item.checked = selectAll.checked))
+});
+
+items.forEach((item) => {
+    item.addEventListener("change", () => {
+        if(![...items].every((i) => i.checked)){
+            selectAll.checked = false;
+        };
+    });
+});
