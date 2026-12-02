@@ -275,3 +275,59 @@ items.forEach((item) => {
         };
     });
 });
+
+// get higher salary 
+const employees = [
+  { name: "Rahul", salary: 25000 },
+  { name: "Amit", salary: 45000 },
+  { name: "Priya", salary: 35000 },
+  { name: "Rohit", salary: 55000 }
+];
+
+// reduce method
+const maxSalary = employees.reduce((max, employee) => 
+    employee.salary > max.salary ? employee : max );
+console.log(maxSalary);
+
+// for loop method
+let highestSalary = employees[0];
+
+for (let i = 1; i < employees.length; i++) {
+    if(employees[i].salary > highestSalary.salary) {
+      highestSalary = employees[i];
+    };
+};
+console.log(highestSalary);
+
+// Merging two objects;
+const personalDetails = {
+  name: "Rahul",
+  age: 25
+};
+
+const professionalDetails = {
+  designation: "Developer",
+  salary: 35000
+};
+// Rest parameter method
+const merged = {...personalDetails,...professionalDetails};
+console.log(merged);
+
+// Object.assign method
+const id = Object.assign({}, personalDetails, professionalDetails);
+console.log(id);
+
+// function method
+function mergeObjects(obj1, obj2) {
+  const result = {};
+  for (let key in obj1) {
+    result[key] = obj1[key];
+  }
+  for (let key in obj2) {
+    result[key] = obj2[key];
+  }
+  return result;
+}
+const employee = mergeObjects(personalDetails, professionalDetails);
+console.log(employee);
+

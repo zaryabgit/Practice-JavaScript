@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label>Password: </label>
+    <input id="password" type="password" placeholder="password">
+    <button id="show">Show</button>
+    <script>
+        const pass = document.getElementById("password");
+        const show = document.getElementById("show");
+        show.addEventListener('click', () =>{
+            // check current type of input field
+            if (pass.type === "password") {
+            // if this is password, button label
+                pass.type = "text";
+            // should read as show;
+                show.innerText = "Hide";
+            } 
+            // else if this is text, button label
+            else {
+                pass.type = "password";
+            // should read as hidden; 
+                show.innerText = "Show";
+            };
+        });
+    </script>
+    <script src="practice.js"></script>
+</body>
+</html>
